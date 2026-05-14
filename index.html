@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои проекты</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --text: #18202f;
+      --muted: #657086;
+      --line: #d9e0ea;
+      --card: #ffffff;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --tag: #e7f5f3;
+      --shadow: 0 18px 45px rgba(22, 32, 48, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 34rem),
+        linear-gradient(135deg, #f7fafc 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .logo-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .contact {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.7fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 20px 0 0;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      min-height: 112px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .project-card {
+      display: flex;
+      min-height: 270px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      box-shadow: 0 10px 25px rgba(22, 32, 48, 0.06);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(15, 118, 110, 0.45);
+      box-shadow: var(--shadow);
+    }
+
+    .project-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 8px;
+      background: #eef6ff;
+      font-size: 24px;
+    }
+
+    .project-card:nth-child(2) .project-icon {
+      background: #fff3df;
+    }
+
+    .project-card:nth-child(3) .project-icon {
+      background: #eaf7ed;
+    }
+
+    .project-card:nth-child(4) .project-icon {
+      background: #f3edff;
+    }
+
+    .project-card:nth-child(5) .project-icon {
+      background: #fff0f0;
+    }
+
+    .project-card:nth-child(6) .project-icon {
+      background: #edf8f7;
+    }
+
+    h2 {
+      margin: 18px 0 10px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--tag);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .project-link {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      transition: background 180ms ease;
+    }
+
+    .project-link:hover {
+      background: var(--accent-dark);
+    }
+
+    footer {
+      margin-top: 42px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 24px, 1120px);
+        padding: 28px 0;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 38px;
+      }
+
+      .projects,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="logo" href="#">
+        <span class="logo-mark">P</span>
+        <span>Project Links</span>
+      </a>
+     
+    </header>
+
+    <section class="hero" aria-label="Главная информация">
+      <div>
+        <h1>Ссылки на мои проекты</h1>
+        <p>Здесь собраны сайты и учебные работы.</p>
+      </div>
+
+      <div class="stats" aria-label="Статистика">
+        <div class="stat">
+          <strong>6</strong>
+          <span>проектов в подборке</span>
+        </div>
+        <div class="stat">
+          <strong>2026</strong>
+          <span>год обновления страницы</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" aria-label="Проекты">
+      <article class="project-card">
+        <div>
+          <div class="project-icon" aria-hidden="true">01</div>
+          <h2>Проект один</h2>
+          <p>Сайт для крутого ресторана</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+        <a class="project-link" href="https://ramazan191.github.io/rest/" target="_blank" rel="noopener">Открыть -></a>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-icon" aria-hidden="true">02</div>
+          <h2>Проект два</h2>
+          <p>Сайт для криого книжного магазина</p>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+        <a class="project-link" href="https://ramazan191.github.io/book/
+" target="_blank" rel="noopener">Открыть -></a>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-icon" aria-hidden="true">03</div>
+          <h2>Проект три</h2>
+          <p>Сайт-портфолио про крутого мужика</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <a class="project-link" href="https://ramazan191.github.io/port/" target="_blank" rel="noopener">Открыть -></a>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-icon" aria-hidden="true">04</div>
+          <h2>Проект четыре</h2>
+          <p>Сайт для крутого учеьного центра</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <a class="project-link" href="https://ramazan191.github.io/yyyyy/" target="_blank" rel="noopener">Открыть -></a>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-icon" aria-hidden="true">05</div>
+          <h2>Проект пять</h2>
+          <p> крутуй Сайт про  экологию</p>
+          <div class="tags">
+           <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <a class="project-link" href="https://ramazan191.github.io/ecology/" target="_blank" rel="noopener">Открыть -></a>
+      </article>
+
+      <article class="project-card">
+        <div>
+          <div class="project-icon" aria-hidden="true">06</div>
+          <h2>Проект шесть</h2>
+          <p>крутой Сайт про экономику</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <a class="project-link" href="https://ramazan191.github.io/econom/" target="_blank" rel="noopener">Открыть -></a>
+      </article>
+    </section>
+
+    
+  </main>
+</body>
+</html>
